@@ -1,11 +1,15 @@
 <?php
 
+use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Vista web del listado de contactos en orden alfabetico descendente por apellidos
+Route::get('/contactos', [ContactoController::class, 'vista'])->name('contactos.index');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
